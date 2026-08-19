@@ -187,12 +187,13 @@ def engineer_features(
     df["num_services"] = (df[services_present] == "Yes").sum(axis=1)
 
     # --- Simple binary encoding ------------------------------------------
+    # --- Simple binary encoding ------------------------------------------
     for col in BINARY_YES_NO_COLUMNS:
-        if col in df.columns and df[col].dtype == object:
-            df[col] = df[col].map({"Yes": 1, "No": 0})
+        if col in df.columns:
+            df[col] = df[col].replace({"Yes": 1, "No": 0}).infer_objects(copy=False)
 
     if "gender" in df.columns:
-        df["gender"] = df["gender"].map({"Male": 1, "Female": 0})
+        df["gender"] = df["gender"].replace({"Male": 1, "Female": 0}).infer_objects(copy=False)
         # gender is binary, not nominal -> pull it out of the one-hot list
         nominal_cols = [c for c in NOMINAL_CATEGORICAL_COLUMNS if c != "gender"]
     else:
